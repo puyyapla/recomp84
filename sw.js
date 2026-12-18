@@ -1,0 +1,5 @@
+const CACHE='recomp84-shell-v3.0.0';
+const ASSETS=['./','./index.html','./style.css?v=3.0','./plan.js','./app.js?v=3.0','./library.js','./upgrade.js?v=3.0','./simple.js','./boot.js','./manifest.webmanifest?v=3.0','./icon-180-v21.png','./icon-192-v21.png','./icon-512-v21.png','./icon-maskable-v21.png','./INSTALL.html'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('recomp84-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return; if(e.request.mode==='navigate'){e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(e.request,{ignoreSearch:true})||await c.match('./index.html')||fetch(e.request)})());return;}e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request)));});

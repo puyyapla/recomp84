@@ -1,0 +1,4 @@
+# RECOMP 84 V3.0 — Simple edition
+Free local-first PWA. Back up V2.1 in Settings first. Extract this ZIP and upload all files (including simple.js and .nojekyll) to the root of the existing GitHub repository, commit to main, wait for Pages deployment, then close and reopen the installed app online. Keep the same URL and do not clear site data. Settings should show v3.0.0. If needed restore the private backup. Never upload personal backups to GitHub.
+
+Five tabs: Today, Workout, Nutrition, Progress, Settings. Workout load guidance uses previous completed sets; initial loads depend on technique and effort. Daily menus use common Singapore grocery staples; calories are estimates. Optional tools are collapsed. Health integration controls are removed from the interface; old imported measurements are retained. No account or paid services. Offline cache updates after deployment; test on your iPhone. Reduced-motion preference is respected.
